@@ -12,7 +12,12 @@ class SortableDisplay extends AbstractDisplayer
         $id = $this->getGrid()->tableID;
 
         $route = route('lavero-admin-grid-sortable');
-        $class = addslashes(get_class($this->getGrid()->model()->getOriginalModel()));
+        $modelClass = get_class($this->getGrid()->model()->getOriginalModel());
+        $modelJson = json_encode($modelClass, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+        $modelSig = class_exists(\LaveroAdmin\Admin\Support\HandleSignature::class)
+            ? \LaveroAdmin\Admin\Support\HandleSignature::sign('grid-sortable', ['model' => $modelClass])
+            : '';
+        $sigJson = json_encode($modelSig, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
 
         $script = <<<SCRIPT
 
@@ -36,7 +41,8 @@ class SortableDisplay extends AbstractDisplayer
         });
 
         admin.ajax.post('{$route}', {
-            _model: '{$class}',
+            _model: {$modelJson},
+            _model_sig: {$sigJson},
             _sort: sorts,
         },
         function(result){
