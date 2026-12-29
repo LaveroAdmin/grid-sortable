@@ -75,8 +75,14 @@ SCRIPT;
         $sort = $this->getRowSort();
 
         return <<<HTML
-<a class="grid-sortable-handle" style="cursor: move;" data-key="{$key}" data-sort="{$sort}">
-    <i class="icon-arrows-alt-v"></i>
+<a class="grid-sortable-handle d-inline-flex align-items-center text-muted" style="cursor: grab;" data-key="{$key}" data-sort="{$sort}">
+    <span class="dd-grip" aria-hidden="true">
+        <svg width="12" height="16" viewBox="0 0 12 16" fill="currentColor">
+            <circle cx="3.5" cy="3" r="1.25"/><circle cx="8.5" cy="3" r="1.25"/>
+            <circle cx="3.5" cy="8" r="1.25"/><circle cx="8.5" cy="8" r="1.25"/>
+            <circle cx="3.5" cy="13" r="1.25"/><circle cx="8.5" cy="13" r="1.25"/>
+        </svg>
+    </span>
 </a>
 HTML;
     }
